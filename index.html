@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Design Modável • Sites & Sistemas Sob Medida | Aracaju - SE</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        exec: {
+                            950: '#0F172A',
+                            900: '#1E293B',
+                            800: '#334155',
+                            100: '#F1F5F9',
+                            50:  '#F8FAFC'
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#D97706',
+                            600: '#B45309',
+                        },
+                        emerald: {
+                            500: '#10B981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        .exec-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-exec-50 text-exec-950 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Notificações Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Cabeçalho Público Exclusivo do Cliente -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto h-16 sm:h-20 flex items-center justify-between gap-3">
+            <!-- Marca & Logo Oficial WM -->
+            <a href="#topo" onclick="switchSitePage('vitrine')" class="flex items-center gap-3 cursor-pointer shrink-0 group">
+                <div class="w-11 h-11 rounded-xl bg-exec-950 border border-amber-400/40 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                    <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Web Design Modável">
+                        <defs>
+                            <linearGradient id="wmGoldGradHeader" x1="6" y1="8" x2="42" y2="40" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FDE68A"/>
+                                <stop offset="50%" stop-color="#FBBF24"/>
+                                <stop offset="100%" stop-color="#D97706"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="4" y="4" width="40" height="40" rx="10" stroke="url(#wmGoldGradHeader)" stroke-width="2" stroke-opacity="0.45"/>
+                        <path d="M10 16L15.5 32L21 21L26.5 32L32 16" stroke="url(#wmGoldGradHeader)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M27 32V18L33 25L39 18V32" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.95"/>
+                        <circle cx="38" cy="11" r="3.5" fill="#10B981"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-exec-950 block leading-none">
+                        WEB DESIGN <span class="text-gold-500">MODÁVEL</span>
+                    </span>
+                    <span class="text-[11px] text-slate-500 font-semibold tracking-wider uppercase">Aracaju • SE</span>
+                </div>
+            </a>
+
+            <!-- Links de Âncora Desktop -->
+            <div id="desktop-anchor-links" class="hidden xl:flex items-center gap-6 text-xs font-bold text-slate-600">
+                <a href="#exemplos-publicados" onclick="switchSitePage('vitrine')" class="hover:text-exec-950 transition-colors">Exemplos</a>
+                <a href="#segmentos" onclick="switchSitePage('vitrine')" class="hover:text-exec-950 transition-colors">Segmentos</a>
+                <a href="#diferenciais" onclick="switchSitePage('vitrine')" class="hover:text-exec-950 transition-colors">Diferenciais</a>
+                <a href="#orcamento-sob-medida" onclick="switchSitePage('vitrine')" class="hover:text-exec-950 transition-colors">Orçamento</a>
+                <a href="#faq" onclick="switchSitePage('vitrine')" class="hover:text-exec-950 transition-colors">Dúvidas</a>
+            </div>
+
+            <!-- Navegação Principal -->
+            <nav class="flex items-center gap-2">
+                <button id="menu-btn-vitrine" onclick="switchSitePage('vitrine')" class="px-3.5 sm:px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm bg-exec-950 text-white shadow-sm flex items-center gap-1.5 cursor-pointer transition-all">
+                    <i data-lucide="layout-template" class="w-4 h-4 text-amber-400"></i>
+                    <span>Início & Vitrine</span>
+                </button>
+                <button id="menu-btn-pedidos" onclick="switchSitePage('pedidos')" class="px-3.5 sm:px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm bg-slate-100 hover:bg-slate-200 text-exec-950 border border-slate-200 flex items-center gap-1.5 cursor-pointer transition-all">
+                    <i data-lucide="file-text" class="w-4 h-4 text-emerald-600"></i>
+                    <span>Solicitar Site</span>
+                </button>
+                <a href="https://api.whatsapp.com/send?phone=5579988450258&text=Ol%C3%A1!%20Vi%20o%20site%20Web%20Design%20Mod%C3%A1vel%20e%20quero%20fazer%20um%20or%C3%A7amento!" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-xs shadow-sm transition-all">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>(79) 98845-0258</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         ABA 1: INÍCIO & VITRINE PÚBLICA
+         ========================================================================= -->
+    <main id="view-vitrine" class="flex-1">
+        <!-- Hero Section -->
+        <section id="topo" class="pt-12 sm:pt-16 pb-14 bg-white border-b border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-8 text-center">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-exec-950 text-white border border-amber-400/40 text-xs font-bold uppercase tracking-wider mb-5 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span>Web Design Modável • Aracaju - SE</span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-4xl sm:text-6xl text-exec-950 tracking-tight leading-[1.08] mb-5">
+                    SEU SITE, <span class="text-gold-500">DO SEU JEITO.</span>
+                </h1>
+
+                <p class="text-slate-600 text-base sm:text-xl max-w-2xl mx-auto leading-relaxed mb-6">
+                    Sites 100% Modáveis, Únicos e Adaptados ao Seu Negócio — já com <strong class="text-emerald-700">Banco de Dados em Tempo Real Incluso</strong> e <strong class="text-exec-950">Painel Admin Exclusivo do Dono</strong>.
+                </p>
+
+                <!-- 3 Badges Técnicos -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 mb-8 text-xs font-bold">
+                    <span class="px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-1.5">
+                        <i data-lucide="database" class="w-3.5 h-3.5"></i> Banco de Dados em Tempo Real Incluso
+                    </span>
+                    <span class="px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 flex items-center gap-1.5">
+                        <i data-lucide="zap" class="w-3.5 h-3.5"></i> Pagamento Automático Pix, Crédito & Débito
+                    </span>
+                    <span class="px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-exec-950 flex items-center gap-1.5">
+                        <i data-lucide="sliders" class="w-3.5 h-3.5 text-gold-600"></i> Painel Admin Exclusivo do Dono
+                    </span>
+                </div>
+
+                <!-- Botões Principais -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-12">
+                    <a href="#exemplos-publicados" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-exec-950 hover:bg-exec-800 text-white font-display font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="globe" class="w-5 h-5 text-amber-400"></i>
+                        Ver Exemplos de Sites
+                    </a>
+                    <button onclick="switchSitePage('pedidos')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        Solicitar Meu Site Agora
+                    </button>
+                </div>
+
+                <!-- Barra de 4 Métricas -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto pt-6 border-t border-slate-100">
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+                        <span class="font-display font-extrabold text-xl sm:text-2xl text-exec-950 block">100%</span>
+                        <span class="text-xs text-slate-500 font-medium">Sob Medida & Modável</span>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+                        <span class="font-display font-extrabold text-xl sm:text-2xl text-emerald-700 block">0% Taxa</span>
+                        <span class="text-xs text-slate-500 font-medium">Direto no Seu Pix/Conta</span>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+                        <span class="font-display font-extrabold text-xl sm:text-2xl text-gold-600 block">Admin</span>
+                        <span class="text-xs text-slate-500 font-medium">Painel Exclusivo do Dono</span>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+                        <span class="font-display font-extrabold text-xl sm:text-2xl text-exec-950 block">AJU • SE</span>
+                        <span class="text-xs text-slate-500 font-medium">Suporte Direto no WhatsApp</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfólio Dinâmico (Carregado pelo Painel Admin) -->
+        <section id="exemplos-publicados" class="py-14 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        Portfólio Oficial • Atualizado pelo Admin
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-exec-950 mb-2">
+                        Exemplos de Sites <span class="text-gold-500">Criados Sob Medida</span>
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600">
+                        Confira os projetos e modelos reais adicionados pela nossa equipe diretamente no painel administrativo.
+                    </p>
+                </div>
+
+                <div id="portfolio-examples-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Preenchido dinamicamente pelo Firebase / localStorage -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeria de Segmentos Atendidos (4 Cards) -->
+        <section id="segmentos" class="py-14 bg-white border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Adaptável a Qualquer Negócio</span>
+                    <h2 class="font-display font-extrabold text-3xl text-exec-950 mt-1">Modelos Prontos Para o Seu Ramo</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">Criamos desde cardápios digitais até sistemas completos com agendamento, catálogo e Painel Admin.</p>
+                </div>
+
+                <div id="segments-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- Seção Diferenciais (6 Cards) -->
+        <section id="diferenciais" class="py-14 bg-exec-50 border-y border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Diferenciais Exclusivos</span>
+                    <h2 class="font-display font-extrabold text-3xl text-exec-950 mt-1">Tudo Que Seu Negócio Precisa Para Vender Online</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="exec-card rounded-3xl p-6">
+                        <div class="w-11 h-11 rounded-2xl bg-amber-50 text-gold-600 flex items-center justify-center mb-4">
+                            <i data-lucide="puzzle" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-exec-950 mb-1.5">100% Modável & Exclusivo</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Cada detalhe, cor, foto e função é criado sob medida para a identidade visual do seu comércio em Aracaju - SE.</p>
+                    </div>
+
+                    <div class="exec-card rounded-3xl p-6">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                            <i data-lucide="database" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-exec-950 mb-1.5">Banco de Dados em Tempo Real</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Pedidos, reservas, estoque e dados de clientes salvos na nuvem com atualização instantânea sem precisar recarregar.</p>
+                    </div>
+
+                    <div class="exec-card rounded-3xl p-6">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                            <i data-lucide="qr-code" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-exec-950 mb-1.5">Pix, Crédito & Débito</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Pagamento direto na sua conta sem depender de aplicativos que cobram comissões abusivas sobre cada venda.</p>
+                    </div>
+
+                    <div class="exec-card rounded-3xl p-6">
+                        <div class="w-11 h-11 rounded-2xl bg-slate-100 text-exec-950 flex items-center justify-center mb-4">
+                            <i data-lucide="layout-dashboard" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-exec-950 mb-1.5">Painel Admin do Dono</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Você mesmo altera preços, adiciona produtos novos, pausa itens e acompanha seu faturamento pelo celular.</p>
+                    </div>
+
+                    <div class="exec-card rounded-3xl p-6">
+                        <div class="w-11 h-11 rounded-2xl bg-amber-50 text-gold-600 flex items-center justify-center mb-4">
+                            <i data-lucide="star" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-exec-950 mb-1.5">Cartão Fidelidade Digital</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Fidelize seus clientes com cartão de pontos digital direto no navegador sem precisar baixar nenhum aplicativo.</p>
+                    </div>
+
+                    <div class="exec-card rounded-3xl p-6">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                            <i data-lucide="smartphone" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-exec-950 mb-1.5">Ultra Rápido no Celular</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Perfeito para colocar no link da bio do Instagram e enviar nas conversas do WhatsApp abrindo em 1 segundo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Como Funciona (4 Passos) -->
+        <section class="py-14 bg-white border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Simples & Sem Burocracia</span>
+                    <h2 class="font-display font-extrabold text-3xl text-exec-950 mt-1">Como Funciona do Pedido ao Site no Ar</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 relative">
+                        <span class="w-8 h-8 rounded-xl bg-exec-950 text-amber-400 font-display font-extrabold text-sm flex items-center justify-center mb-4">1</span>
+                        <h3 class="font-display font-bold text-sm text-exec-950 mb-1">Escolha seu Formato</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Selecione o formato ideal (One-Page, Multi-Abas, Loja ou Landing Page) e gere seu protocolo online.</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 relative">
+                        <span class="w-8 h-8 rounded-xl bg-exec-950 text-amber-400 font-display font-extrabold text-sm flex items-center justify-center mb-4">2</span>
+                        <h3 class="font-display font-bold text-sm text-exec-950 mb-1">Envie Logo & Produtos</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Anexe sua logo, fotos dos produtos e descreva sua empresa direto no formulário de pedido.</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 relative">
+                        <span class="w-8 h-8 rounded-xl bg-exec-950 text-amber-400 font-display font-extrabold text-sm flex items-center justify-center mb-4">3</span>
+                        <h3 class="font-display font-bold text-sm text-exec-950 mb-1">Montagem Sob Medida</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Desenvolvemos seu site personalizado com Painel Admin e checkout prontos para testar.</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 relative">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-display font-extrabold text-sm flex items-center justify-center mb-4">✓</span>
+                        <h3 class="font-display font-bold text-sm text-exec-950 mb-1">Site no Ar Vendendo</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Você recebe o link oficial para divulgar no Instagram e WhatsApp e começar a vender.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Orçamento Sob Medida -->
+        <section id="orcamento-sob-medida" class="py-16">
+            <div class="max-w-5xl mx-auto px-4 sm:px-8">
+                <div class="bg-exec-950 text-white rounded-3xl p-8 sm:p-12 border-2 border-amber-400/50 shadow-xl text-center space-y-5">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                        Projetos Sob Medida • Aracaju - SE
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">
+                        Orçamento Personalizado <span class="text-amber-400">Para o Seu Negócio</span>
+                    </h2>
+                    <p class="text-xs sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                        Cada projeto é desenvolvido de acordo com o tamanho e a necessidade da sua empresa. Envie o que você precisa e combinamos o valor ideal diretamente pelo <strong>WhatsApp</strong> ou <strong>pessoalmente</strong>.
+                    </p>
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                        <button onclick="switchSitePage('pedidos')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-exec-950 font-display font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            Preencher Briefing & Pedir Orçamento →
+                        </button>
+                        <a href="https://api.whatsapp.com/send?phone=5579988450258&text=Ol%C3%A1%2C%20Web%20Design%20Mod%C3%A1vel!%20Gostaria%20de%20combinar%20um%20or%C3%A7amento%20sob%20medida%20para%20meu%20site." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            Combinar Valor no WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Perguntas Frequentes (FAQ) -->
+        <section id="faq" class="py-14 bg-white border-t border-slate-200">
+            <div class="max-w-3xl mx-auto px-4 sm:px-8">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Tire Suas Dúvidas</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-exec-950 mt-1">Perguntas Frequentes</h2>
+                </div>
+
+                <div class="space-y-3">
+                    <details class="exec-card rounded-2xl p-5 group" open>
+                        <summary class="font-display font-bold text-sm text-exec-950 cursor-pointer list-none flex items-center justify-between">
+                            <span>Em quanto tempo meu site fica pronto?</span>
+                            <span class="text-gold-600 font-extrabold text-lg">+</span>
+                        </summary>
+                        <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+                            Após o envio da sua logo, fotos e lista de produtos/serviços, entregamos a primeira versão funcional em até <strong>24h a 72h úteis</strong>, dependendo do tamanho do catálogo.
+                        </p>
+                    </details>
+
+                    <details class="exec-card rounded-2xl p-5 group">
+                        <summary class="font-display font-bold text-sm text-exec-950 cursor-pointer list-none flex items-center justify-between">
+                            <span>Vocês cobram comissão sobre as minhas vendas?</span>
+                            <span class="text-gold-600 font-extrabold text-lg">+</span>
+                        </summary>
+                        <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+                            <strong>Zero comissão!</strong> Todo o dinheiro das vendas via Pix ou Cartão cai direto na sua conta. Você fica com 100% do lucro do seu negócio.
+                        </p>
+                    </details>
+
+                    <details class="exec-card rounded-2xl p-5 group">
+                        <summary class="font-display font-bold text-sm text-exec-950 cursor-pointer list-none flex items-center justify-between">
+                            <span>Consigo alterar preços e produtos sozinho pelo celular?</span>
+                            <span class="text-gold-600 font-extrabold text-lg">+</span>
+                        </summary>
+                        <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+                            Sim! Entregamos um Painel Administrativo simples onde você edita preços, adiciona novidades ou pausa itens indisponíveis com poucos toques direto pelo celular.
+                        </p>
+                    </details>
+
+                    <details class="exec-card rounded-2xl p-5 group">
+                        <summary class="font-display font-bold text-sm text-exec-950 cursor-pointer list-none flex items-center justify-between">
+                            <span>Como funciona o suporte em Aracaju - SE?</span>
+                            <span class="text-gold-600 font-extrabold text-lg">+</span>
+                        </summary>
+                        <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+                            Você fala diretamente com nossa equipe pelo WhatsApp <strong>(79) 98845-0258</strong> sem robôs complicados, com atendimento rápido para tirar dúvidas e fazer melhorias.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================================
+         ABA 2: SOLICITAR SITE (PORTAL DE PEDIDOS — ORÇAMENTO SOB MEDIDA)
+         ========================================================================= -->
+    <main id="view-pedidos" class="hidden flex-1 max-w-6xl mx-auto w-full px-4 sm:px-8 py-10">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold uppercase tracking-wider">
+                Portal Oficial de Pedidos • Aracaju - SE
+            </span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-exec-950 mt-3 tracking-tight">
+                Solicite o Site & Sistema <span class="text-gold-500">do Seu Negócio</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2">
+                Preencha os detalhes abaixo para gerar seu protocolo e combinar o orçamento pelo WhatsApp ou pessoalmente.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Coluna Esquerda: Formulário Completo -->
+            <div class="lg:col-span-7 exec-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <h2 class="font-display font-bold text-lg text-exec-950">1. Identificação do Negócio</h2>
+                    <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Entrega Rápida</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs font-bold text-slate-700 block mb-1.5">Nome da Empresa / Marca *</label>
+                        <input type="text" id="ord-business" placeholder="Ex: Pizzaria Forno Nobre AJU" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-exec-950 focus:outline-none focus:border-exec-950 focus:bg-white">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-700 block mb-1.5">Nome do Responsável *</label>
+                        <input type="text" id="ord-owner" placeholder="Ex: Rodrigo Almeida" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-exec-950 focus:outline-none focus:border-exec-950 focus:bg-white">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-700 block mb-1.5">WhatsApp para Contato *</label>
+                        <input type="text" id="ord-phone" placeholder="(79) 99999-9999" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-exec-950 focus:outline-none focus:border-exec-950 focus:bg-white">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-700 block mb-1.5">Canal de Atendimento</label>
+                        <select id="ord-channel" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-exec-950">
+                            <option value="Site Oficial (Pedido Direto)">🌐 Site Oficial (Pedido Direto)</option>
+                            <option value="WhatsApp Comercial">💬 WhatsApp Comercial</option>
+                            <option value="Instagram / Indicação">📱 Instagram / Indicação</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold text-slate-700 block mb-2">2. Estrutura Desejada</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
+                        <label class="cursor-pointer flex">
+                            <input type="radio" name="ord-structure" value="One-Page (Rolagem Contínua)" checked onchange="updateExecutiveSummary()" class="peer sr-only">
+                            <div class="w-full h-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 peer-checked:border-exec-950 peer-checked:bg-exec-950 peer-checked:text-white transition-all flex flex-col justify-center">
+                                <span class="text-xs font-extrabold block">1. One-Page</span>
+                                <span class="text-[11px] opacity-75">Rolagem contínua + Admin</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer flex">
+                            <input type="radio" name="ord-structure" value="Multi-Abas (Menus + Fidelidade)" onchange="updateExecutiveSummary()" class="peer sr-only">
+                            <div class="w-full h-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 peer-checked:border-exec-950 peer-checked:bg-exec-950 peer-checked:text-white transition-all flex flex-col justify-center">
+                                <span class="text-xs font-extrabold block">2. Multi-Abas</span>
+                                <span class="text-[11px] opacity-75">Menus + Fidelidade + Admin</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer flex">
+                            <input type="radio" name="ord-structure" value="Loja & Delivery Completo" onchange="updateExecutiveSummary()" class="peer sr-only">
+                            <div class="w-full h-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 peer-checked:border-exec-950 peer-checked:bg-exec-950 peer-checked:text-white transition-all flex flex-col justify-center">
+                                <span class="text-xs font-extrabold block">3. Loja & Delivery</span>
+                                <span class="text-[11px] opacity-75">Catálogo + Pix + Admin</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer flex">
+                            <input type="radio" name="ord-structure" value="Landing Page (Alta Conversão)" onchange="updateExecutiveSummary()" class="peer sr-only">
+                            <div class="w-full h-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 peer-checked:border-exec-950 peer-checked:bg-exec-950 peer-checked:text-white transition-all flex flex-col justify-center">
+                                <span class="text-xs font-extrabold block">4. Landing Page</span>
+                                <span class="text-[11px] opacity-75">Conversão, vendas & leads</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold text-slate-700 block mb-2">3. Modalidade de Orçamento</label>
+                    <select id="ord-plan" onchange="updateExecutiveSummary()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-3 text-sm font-bold text-exec-950">
+                        <option value="Orçamento Sob Medida|0|0">💬 Orçamento Sob Medida — WhatsApp ou Pessoalmente</option>
+                        <option value="Modelo Híbrido (A combinar)|0|0">⭐ Modelo Híbrido — Entrada + Suporte (A combinar)</option>
+                        <option value="Venda Única (A combinar)|0|0">💎 Venda Única — Sem Mensalidade (A combinar)</option>
+                        <option value="Mensalidade SaaS (A combinar)|0|0">🔄 Mensalidade SaaS — Zero Entrada (A combinar)</option>
+                    </select>
+                </div>
+
+                <!-- NOVOS CAMPOS ADICIONADOS: LOGO, FOTOS DOS PRODUTOS E DESCRIÇÃO DA EMPRESA -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 border-t border-slate-100">
+                    <div>
+                        <label class="text-xs font-bold text-slate-700 block mb-1.5">4. Foto da Logo da Empresa</label>
+                        <input type="file" id="ord-logo-file" accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-600 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-exec-950 file:text-white cursor-pointer">
+                        <span id="ord-logo-preview-name" class="text-[11px] text-slate-500 mt-1 block">Nenhum arquivo selecionado</span>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-700 block mb-1.5">5. Fotos dos Produtos / Serviços</label>
+                        <input type="file" id="ord-products-files" accept="image/*" multiple class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-600 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-white cursor-pointer">
+                        <span id="ord-products-preview-name" class="text-[11px] text-slate-500 mt-1 block">Você pode selecionar várias fotos</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold text-slate-700 block mb-1.5">6. Descreva sobre sua Empresa *</label>
+                    <textarea id="ord-company-about" rows="3" placeholder="Conte um pouco sobre sua empresa, história, público-alvo, diferenciais e horário de atendimento..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-exec-950"></textarea>
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold text-slate-700 block mb-1.5">7. Detalhes do Projeto (Cores, Serviços, Cardápio)</label>
+                    <textarea id="ord-details" rows="3" placeholder="Descreva as cores preferidas, produtos ou serviços principais e preços..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-exec-950"></textarea>
+                </div>
+            </div>
+
+            <!-- Coluna Direita: Resumo Executivo Lateral + Formas de Pagamento -->
+            <div class="lg:col-span-5 exec-card rounded-3xl p-6 sm:p-8 space-y-5">
+                <div class="border-b border-slate-100 pb-3">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Resumo Executivo</span>
+                    <h3 class="font-display font-extrabold text-xl text-exec-950">Seu Pacote Sob Medida</h3>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5 text-xs">
+                    <div class="flex justify-between items-center gap-2">
+                        <span class="text-slate-500">Modalidade:</span>
+                        <span id="sum-plan-name" class="font-bold text-exec-950 text-right">Orçamento Sob Medida</span>
+                    </div>
+                    <div class="flex justify-between items-center gap-2">
+                        <span class="text-slate-500">Estrutura:</span>
+                        <span id="sum-structure-name" class="font-bold text-exec-950 text-right">One-Page (Rolagem Contínua)</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+                        <span class="text-slate-600 font-medium">Valor do Projeto:</span>
+                        <span id="sum-setup-price" class="font-display font-extrabold text-lg text-exec-950">Sob Medida</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-600 font-medium">Negociação:</span>
+                        <span id="sum-mrr-price" class="font-display font-bold text-xs text-emerald-700">WhatsApp ou Pessoalmente</span>
+                    </div>
+                </div>
+
+                <!-- Seleção Separada de Forma de Pagamento -->
+                <div class="space-y-3">
+                    <span class="text-xs font-bold uppercase text-slate-700 block">Forma de Pagamento Preferida</span>
+                    <div class="grid grid-cols-3 gap-2 items-stretch">
+                        <label class="cursor-pointer flex">
+                            <input type="radio" name="ord-payment" value="Pix" checked onchange="handlePaymentChoice('Pix')" class="peer sr-only">
+                            <div class="w-full h-full py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center text-center text-xs font-bold text-slate-700 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 transition-all">
+                                Pix
+                            </div>
+                        </label>
+                        <label class="cursor-pointer flex">
+                            <input type="radio" name="ord-payment" value="Cartão de Crédito" onchange="handlePaymentChoice('Cartão de Crédito')" class="peer sr-only">
+                            <div class="w-full h-full py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center text-center text-xs font-bold text-slate-700 peer-checked:border-exec-950 peer-checked:bg-exec-950 peer-checked:text-white transition-all">
+                                Cartão de Crédito
+                            </div>
+                        </label>
+                        <label class="cursor-pointer flex">
+                            <input type="radio" name="ord-payment" value="Cartão de Débito" onchange="handlePaymentChoice('Cartão de Débito')" class="peer sr-only">
+                            <div class="w-full h-full py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center text-center text-xs font-bold text-slate-700 peer-checked:border-amber-600 peer-checked:bg-amber-50 peer-checked:text-amber-800 transition-all">
+                                Cartão de Débito
+                            </div>
+                        </label>
+                    </div>
+
+                    <div id="box-payment-info" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-xs text-slate-600 leading-relaxed">
+                        Pagamento via <strong id="label-payment-choice" class="text-exec-950">Pix</strong>: após combinarmos o orçamento, enviaremos os dados ou o link seguro para pagamento diretamente no seu WhatsApp.
+                    </div>
+                </div>
+
+                <ul class="space-y-1.5 text-xs text-slate-600 pt-1">
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Banco de Dados em Tempo Real Incluso</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Painel Admin Exclusivo do Dono</li>
+                </ul>
+
+                <button onclick="submitOrderRequest()" class="w-full py-4 rounded-2xl bg-exec-950 hover:bg-exec-800 text-white font-display font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg transition-all">
+                    <i data-lucide="send" class="w-4 h-4 text-amber-400"></i> Solicitar Orçamento & Gerar Protocolo
+                </button>
+
+                <!-- Comprovante de Protocolo Gerado -->
+                <div id="order-protocol-receipt" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-3 text-center">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-800">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i> Solicitação Registrada com Sucesso!
+                    </span>
+                    <p id="receipt-protocol-info" class="text-xs text-exec-950 font-extrabold"></p>
+                    <p class="text-[11px] text-slate-600">Clique abaixo para combinar os detalhes e valores diretamente no WhatsApp oficial:</p>
+                    <div class="flex flex-col sm:flex-row gap-2 justify-center">
+                        <a id="receipt-wa-btn" href="https://api.whatsapp.com/send?phone=5579988450258" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> Combinar no WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé Público com Logo Oficial WM -->
+    <footer class="bg-white border-t border-slate-200 py-8 px-4 sm:px-8 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2.5 font-display font-bold text-exec-950">
+                <div class="w-8 h-8 rounded-lg bg-exec-950 border border-amber-400/40 flex items-center justify-center">
+                    <svg viewBox="0 0 48 48" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Web Design Modável Rodapé">
+                        <defs>
+                            <linearGradient id="wmGoldGradFooter" x1="6" y1="8" x2="42" y2="40" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FDE68A"/>
+                                <stop offset="50%" stop-color="#FBBF24"/>
+                                <stop offset="100%" stop-color="#D97706"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="4" y="4" width="40" height="40" rx="10" stroke="url(#wmGoldGradFooter)" stroke-width="2" stroke-opacity="0.5"/>
+                        <path d="M10 16L15.5 32L21 21L26.5 32L32 16" stroke="url(#wmGoldGradFooter)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M27 32V18L33 25L39 18V32" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="38" cy="11" r="3.5" fill="#10B981"/>
+                    </svg>
+                </div>
+                <span>WEB DESIGN <span class="text-gold-500">MODÁVEL</span> • Aracaju - SE</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="https://api.whatsapp.com/send?phone=5579988450258&text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20meu%20site." target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-bold hover:underline">
+                    WhatsApp: (79) 98845-0258
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica Completa da Vitrine, Portfólio Dinâmico e Portal de Pedidos -->
+    <script>
+        const AGENCY_WA_PHONE = "5579988450258";
+        const LOCAL_STORAGE_ORDERS_KEY = "web_modavel_orders";
+        const LOCAL_STORAGE_EXAMPLES_KEY = "web_modavel_portfolio_examples";
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'web-modavel-aju';
+
+        let cloudDb = null;
+        let cloudAddDoc = null;
+        let cloudCollection = null;
+        let cloudOnSnapshot = null;
+        let currentUser = null;
+        let portfolioExamples = [];
+
+        // =========================================================================
+        // 1. INICIALIZAÇÃO DO BANCO DE DADOS EM TEMPO REAL (FIRESTORE)
+        // =========================================================================
+        (async function initClientCloudAsync() {
+            loadLocalExamples();
+            try {
+                const activeConfig = {
+                    apiKey: "AIzaSyDFHi1jtRguIghQGAxqX4kgRZzT8jIyWg8",
+                    authDomain: "web-design-modavel.firebaseapp.com",
+                    projectId: "web-design-modavel",
+                    storageBucket: "web-design-modavel.firebasestorage.app",
+                    messagingSenderId: "322777446007",
+                    appId: "1:322777446007:web:06ec5710339c131420f872"
+                };
+
+                const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
+                const { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
+                const { getFirestore, collection, addDoc, onSnapshot } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+
+                const app = initializeApp(activeConfig);
+                const auth = getAuth(app);
+                cloudDb = getFirestore(app);
+                cloudCollection = collection;
+                cloudAddDoc = addDoc;
+                cloudOnSnapshot = onSnapshot;
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user || null;
+                    if (currentUser) {
+                        subscribeToPortfolioExamples();
+                    }
+                });
+            } catch (e) {
+                currentUser = null;
+            }
+        })();
+
+        function loadLocalExamples() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(LOCAL_STORAGE_EXAMPLES_KEY) || '[]');
+                if (Array.isArray(saved)) {
+                    portfolioExamples = saved;
+                    renderPortfolioExamples();
+                }
+            } catch (e) {}
+        }
+
+        function subscribeToPortfolioExamples() {
+            if (!cloudDb || !cloudCollection || !cloudOnSnapshot) return;
+            try {
+                const exRef = cloudCollection(cloudDb, 'artifacts', appId, 'public', 'data', 'portfolio_examples');
+                cloudOnSnapshot(exRef, (snap) => {
+                    const list = [];
+                    snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                    list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                    portfolioExamples = list;
+                    try {
+                        localStorage.setItem(LOCAL_STORAGE_EXAMPLES_KEY, JSON.stringify(list));
+                    } catch (e) {}
+                    renderPortfolioExamples();
+                }, () => {});
+            } catch (e) {}
+        }
+
+        function renderPortfolioExamples() {
+            const grid = document.getElementById('portfolio-examples-grid');
+            if (!grid) return;
+
+            if (!portfolioExamples || portfolioExamples.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full exec-card rounded-3xl p-10 text-center space-y-2 border-dashed border-2 border-slate-300">
+                        <span class="text-3xl block">🌐</span>
+                        <h3 class="font-display font-bold text-base text-exec-950">Em breve novos exemplos por aqui!</h3>
+                        <p class="text-xs text-slate-500 max-w-md mx-auto">
+                            Os exemplos de sites criados pela Web Design Modável aparecerão automaticamente aqui assim que forem publicados no Painel Admin.
+                        </p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = portfolioExamples.map(ex => `
+                <div class="exec-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="relative w-full h-48 bg-gradient-to-br from-exec-950 to-slate-800 flex items-center justify-center overflow-hidden">
+                            ${ex.imageUrl ? `<img src="${ex.imageUrl}" onerror="this.style.display='none'" alt="${ex.title}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">` : `<span class="text-5xl">💻</span>`}
+                            <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider bg-exec-950/90 text-amber-400 px-3 py-1 rounded-full border border-amber-400/40">
+                                ${ex.category || 'Site Sob Medida'}
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-display font-extrabold text-lg text-exec-950">${ex.title || 'Projeto Web'}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">${ex.description || 'Desenvolvido sob medida pela Web Design Modável.'}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2 flex flex-wrap gap-2">
+                        ${ex.url ? `
+                        <a href="${ex.url}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-exec-950 hover:bg-exec-800 text-white font-bold text-xs text-center flex items-center justify-center gap-1.5 transition-all">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 text-amber-400"></i> Ver Site
+                        </a>` : ''}
+                        <button onclick="openOrderWithStructure('${ex.category || 'One-Page (Rolagem Contínua)'}')" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white border border-emerald-200 font-bold text-xs cursor-pointer transition-all">
+                            Quero um Igual
+                        </button>
+                    </div>
+                </div>`).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        const segmentsList = [
+            {
+                title: 'Delivery, Açaiterias & Pizzarias',
+                desc: 'Cardápio digital com carrinho, adicionais e pedido direto no Pix sem pagar taxas de aplicativos.',
+                format: 'One-Page (Rolagem Contínua)',
+                emoji: '🍕',
+                grad: 'from-orange-900 to-amber-700',
+                photo: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                title: 'Barbearias, Salões & Clínicas',
+                desc: 'Agendamento rápido de serviços, vitrine de cortes/procedimentos e Cartão Fidelidade digital.',
+                format: 'Multi-Abas (Menus + Fidelidade)',
+                emoji: '💈',
+                grad: 'from-slate-900 to-amber-800',
+                photo: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                title: 'Lojas de Roupas & Catálogos',
+                desc: 'Vitrine organizada por categorias, fotos dos produtos, tamanhos e fechamento direto no WhatsApp/Pix.',
+                format: 'Loja & Delivery Completo',
+                emoji: '🛍️',
+                grad: 'from-emerald-950 to-emerald-700',
+                photo: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                title: 'Empresas & Serviços Locais',
+                desc: 'Página profissional de alta conversão para oficinas, academias, estética automotiva e consultórios.',
+                format: 'One-Page (Rolagem Contínua)',
+                emoji: '🏢',
+                grad: 'from-blue-950 to-sky-700',
+                photo: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        function renderSegments() {
+            const segGrid = document.getElementById('segments-gallery-grid');
+            if (!segGrid) return;
+            segGrid.innerHTML = segmentsList.map(s => `
+                <div class="exec-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative w-full h-40 bg-gradient-to-br ${s.grad} flex items-center justify-center overflow-hidden">
+                            <img src="${s.photo}" onerror="this.style.display='none'" alt="${s.title}" class="absolute inset-0 w-full h-full object-cover">
+                            <span class="text-5xl">${s.emoji}</span>
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-gold-600 block mb-1">${s.format}</span>
+                            <h3 class="font-display font-bold text-base text-exec-950 mb-1.5">${s.title}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">${s.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button onclick="openOrderWithStructure('${s.format}')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-exec-950 text-exec-950 hover:text-white font-bold text-xs cursor-pointer transition-all">
+                            Solicitar Modelo →
+                        </button>
+                    </div>
+                </div>`).join('');
+        }
+
+        // =========================================================================
+        // 3. UTILITÁRIOS E NAVEGAÇÃO ENTRE AS 2 ABAS PÚBLICAS
+        // =========================================================================
+        function formatBRL(val) {
+            return (Number(val) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function showToast(msg, isError = false) {
+            const box = document.getElementById('toast-container');
+            if (!box) return;
+            const el = document.createElement('div');
+            el.className = isError
+                ? "pointer-events-auto bg-rose-950 border border-rose-500 text-white px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold"
+                : "pointer-events-auto bg-exec-950 border border-amber-400/50 text-white px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold";
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 3500);
+        }
+
+        function switchSitePage(page) {
+            const vitrine = document.getElementById('view-vitrine');
+            const pedidos = document.getElementById('view-pedidos');
+            const anchorLinks = document.getElementById('desktop-anchor-links');
+            const btnV = document.getElementById('menu-btn-vitrine');
+            const btnP = document.getElementById('menu-btn-pedidos');
+
+            vitrine.classList.toggle('hidden', page !== 'vitrine');
+            pedidos.classList.toggle('hidden', page !== 'pedidos');
+            if (anchorLinks) anchorLinks.classList.toggle('xl:flex', page === 'vitrine');
+
+            if (page === 'vitrine') {
+                btnV.className = "px-3.5 sm:px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm bg-exec-950 text-white shadow-sm flex items-center gap-1.5 cursor-pointer transition-all";
+                btnP.className = "px-3.5 sm:px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm bg-slate-100 hover:bg-slate-200 text-exec-950 border border-slate-200 flex items-center gap-1.5 cursor-pointer transition-all";
+            } else {
+                btnP.className = "px-3.5 sm:px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm bg-exec-950 text-white shadow-sm flex items-center gap-1.5 cursor-pointer transition-all";
+                btnV.className = "px-3.5 sm:px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm bg-slate-100 hover:bg-slate-200 text-exec-950 border border-slate-200 flex items-center gap-1.5 cursor-pointer transition-all";
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openOrderWithStructure(structureName) {
+            switchSitePage('pedidos');
+            const radios = document.querySelectorAll('input[name="ord-structure"]');
+            radios.forEach(r => {
+                if (r.value === structureName) r.checked = true;
+            });
+            updateExecutiveSummary();
+        }
+
+        // =========================================================================
+        // 5. PORTAL DE PEDIDOS (ABA 2 — ORÇAMENTO SOB MEDIDA)
+        // =========================================================================
+        function updateExecutiveSummary() {
+            const planRaw = document.getElementById('ord-plan').value.split('|');
+            const structureRadio = document.querySelector('input[name="ord-structure"]:checked');
+            const planName = planRaw[0];
+            const setupVal = parseFloat(planRaw[1]) || 0;
+            const mrrVal = parseFloat(planRaw[2]) || 0;
+
+            document.getElementById('sum-plan-name').textContent = planName;
+            document.getElementById('sum-structure-name').textContent = structureRadio ? structureRadio.value : 'One-Page (Rolagem Contínua)';
+            document.getElementById('sum-setup-price').textContent = setupVal > 0 ? formatBRL(setupVal) : 'Sob Medida';
+            document.getElementById('sum-mrr-price').textContent = mrrVal > 0 ? `${formatBRL(mrrVal)}/mês` : 'WhatsApp ou Pessoalmente';
+        }
+
+        function handlePaymentChoice(method) {
+            const label = document.getElementById('label-payment-choice');
+            if (label) label.textContent = method;
+        }
+
+        async function saveOrderToDatabase(orderRecord) {
+            const clienteNome = orderRecord.business || 'Novo cliente';
+            const servicoNome = orderRecord.format || orderRecord.planName || 'Orçamento Sob Medida';
+
+            // 1. Dispara a notificação no ntfy SEMPRE (mesmo com o Admin fechado ou se o Firebase oscilar)
+            fetch('https://ntfy.sh/wm-pedidos-aracaju-9482', {
+                method: 'POST',
+                headers: {
+                    'Title': 'Novo Pedido - Web Design Modavel',
+                    'Priority': 'high',
+                    'Tags': 'rocket',
+                    'Click': 'https://teal-trifle-5e12ed.netlify.app/'
+                },
+                body: `Cliente: ${clienteNome} | Servico: ${servicoNome} | Tel: ${orderRecord.phone || ''}`
+            }).catch(() => {});
+
+            // 2. Salva no Firebase Firestore (se conectado)
+            if (currentUser && cloudDb && cloudCollection && cloudAddDoc) {
+                try {
+                    const colRef = cloudCollection(cloudDb, 'artifacts', appId, 'public', 'data', 'site_orders');
+                    await cloudAddDoc(colRef, orderRecord);
+                } catch (e) {}
+            }
+
+            // 3. Salva cópia local de segurança
+            try {
+                const existing = JSON.parse(localStorage.getItem(LOCAL_STORAGE_ORDERS_KEY) || '[]');
+                existing.unshift(orderRecord);
+                localStorage.setItem(LOCAL_STORAGE_ORDERS_KEY, JSON.stringify(existing));
+            } catch (err) {}
+        }
+
+        async function submitOrderRequest() {
+            const business = document.getElementById('ord-business').value.trim();
+            const owner = document.getElementById('ord-owner').value.trim();
+            const phone = document.getElementById('ord-phone').value.trim();
+            const channel = document.getElementById('ord-channel').value;
+            const structureRadio = document.querySelector('input[name="ord-structure"]:checked');
+            const paymentRadio = document.querySelector('input[name="ord-payment"]:checked');
+            const planRaw = document.getElementById('ord-plan').value.split('|');
+            const companyAbout = document.getElementById('ord-company-about').value.trim();
+            const details = document.getElementById('ord-details').value.trim() || 'Configuração sob medida.';
+            const logoInput = document.getElementById('ord-logo-file');
+            const prodFilesInput = document.getElementById('ord-products-files');
+
+            if (!business || !owner || !phone || !companyAbout) {
+                showToast('Preencha Nome da Empresa, Responsável, WhatsApp e a descrição da sua empresa.', true);
+                return;
+            }
+
+            const logoName = logoInput.files && logoInput.files[0] ? logoInput.files[0].name : 'Não anexada (enviar no WhatsApp)';
+            const productPhotosNames = prodFilesInput.files && prodFilesInput.files.length > 0
+                ? Array.from(prodFilesInput.files).map(f => f.name)
+                : [];
+
+            const protocol = `PED-${Math.floor(100 + Math.random() * 899)}`;
+            const structure = structureRadio ? structureRadio.value : 'One-Page (Rolagem Contínua)';
+            const payment = paymentRadio ? paymentRadio.value : 'Pix';
+
+            const orderRecord = {
+                id: `local-${Date.now()}`,
+                code: protocol,
+                business,
+                owner,
+                phone,
+                origin: channel,
+                collectedBy: 'client',
+                format: structure,
+                planName: planRaw[0],
+                setupPrice: 0,
+                mrrPrice: 0,
+                paymentMethod: payment,
+                billingStatus: 'Em dia',
+                dueDate: 'A definir',
+                pixKey: payment === 'Pix' ? 'A enviar no WhatsApp' : payment,
+                companyAbout,
+                logoName,
+                productPhotosCount: productPhotosNames.length,
+                productPhotosNames,
+                notes: details,
+                status: 'Novo Pedido',
+                timestamp: Date.now(),
+                createdAt: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+            };
+
+            await saveOrderToDatabase(orderRecord);
+
+            const waMessage = [
+                `Olá, *Web Design Modável*! Gostaria de combinar o orçamento do meu site 🚀`,
+                ``,
+                `*Protocolo:* #${protocol}`,
+                `*Empresa:* ${business}`,
+                `*Responsável:* ${owner} (${phone})`,
+                `*Canal:* ${channel}`,
+                `*Estrutura:* ${structure}`,
+                `*Modalidade:* ${planRaw[0]}`,
+                `*Pagamento:* ${payment}`,
+                `*Logo anexada:* ${logoName}`,
+                `*Fotos de produtos:* ${productPhotosNames.length > 0 ? productPhotosNames.length + ' arquivo(s)' : 'Enviar no WhatsApp'}`,
+                `*Sobre a Empresa:* ${companyAbout}`,
+                `*Detalhes:* ${details}`
+            ].join('\n');
+
+            document.getElementById('receipt-protocol-info').textContent = `Protocolo: #${protocol} • ${business} (${payment})`;
+            document.getElementById('receipt-wa-btn').href = `https://api.whatsapp.com/send?phone=${AGENCY_WA_PHONE}&text=${encodeURIComponent(waMessage)}`;
+            document.getElementById('order-protocol-receipt').classList.remove('hidden');
+
+            showToast(`Protocolo #${protocol} gerado! Agora é só combinar o valor no WhatsApp.`);
+            if (window.lucide) lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSegments();
+            renderPortfolioExamples();
+            updateExecutiveSummary();
+
+            const logoInput = document.getElementById('ord-logo-file');
+            if (logoInput) {
+                logoInput.addEventListener('change', () => {
+                    const label = document.getElementById('ord-logo-preview-name');
+                    label.textContent = logoInput.files && logoInput.files[0]
+                        ? `Selecionado: ${logoInput.files[0].name}`
+                        : 'Nenhum arquivo selecionado';
+                });
+            }
+
+            const prodInput = document.getElementById('ord-products-files');
+            if (prodInput) {
+                prodInput.addEventListener('change', () => {
+                    const label = document.getElementById('ord-products-preview-name');
+                    const count = prodInput.files ? prodInput.files.length : 0;
+                    label.textContent = count > 0
+                        ? `${count} foto(s) selecionada(s)`
+                        : 'Você pode selecionar várias fotos';
+                });
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('page') === 'pedidos' || window.location.hash === '#pedidos') {
+                switchSitePage('pedidos');
+            }
+
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+
+    <!-- REMOVER SELO POWERED BY NETLIFY -->
+    <style>
+      a[href*="netlify.com"],
+      div[class*="netlify"],
+      div[id*="netlify"],
+      iframe[src*="netlify"],
+      body > div[style*="z-index: 2147483647"] {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+    </style>
+    <script>
+      (function removerSeloNetlify() {
+        const limpar = () => {
+          document.querySelectorAll('body > div, body > a, body > aside, body > iframe').forEach((el) => {
+            if (el.id === 'btn-ativar-notif' || el.contains(document.getElementById('btn-ativar-notif'))) return;
+            const texto = (el.textContent || '').trim();
+            const href = el.getAttribute && el.getAttribute('href');
+            const st = window.getComputedStyle(el);
+            const fixoCantoInferior =
+              st.position === 'fixed' &&
+              parseInt(st.bottom, 10) <= 40 &&
+              parseInt(st.right, 10) <= 40 &&
+              el.offsetWidth > 0 &&
+              el.offsetWidth < 260 &&
+              el.offsetHeight > 0 &&
+              el.offsetHeight < 80;
+
+            if (
+              texto.includes('Powered by Netlify') ||
+              (href && href.includes('netlify.com')) ||
+              el.shadowRoot ||
+              fixoCantoInferior
+            ) {
+              el.remove();
+            }
+          });
+        };
+        limpar();
+        window.addEventListener('load', limpar);
+        setInterval(limpar, 800);
+        new MutationObserver(limpar).observe(document.documentElement, { childList: true, subtree: true });
+      })();
+    </script>
+</body>
+</html>
